@@ -21,15 +21,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [builds, cli, tests]
+        part: [builds, variants, cli, tests]
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
       VOIDLITH_NO_GPU: "1"
       CARGO_TERM_COLOR: always
-      # Both keep the build inside the runner's 14 GB disk.
+      # Nothing here is built twice or debugged. Without debug info the test programs build in
+      # about half the time; a panic still names its file and line.
       CARGO_INCREMENTAL: "0"
-      CARGO_PROFILE_DEV_DEBUG: line-tables-only
+      CARGO_PROFILE_DEV_DEBUG: "0"
       TLA2TOOLS_URL: https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar
       TLA2TOOLS_SHA256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
     steps:
