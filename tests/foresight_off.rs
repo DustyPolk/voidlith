@@ -42,7 +42,7 @@ impl Game for Aims {
 fn without_the_feature_asking_does_nothing_and_a_commit_still_runs_the_action() {
     let mut cfg = Config::new("foresight off");
     cfg.gfx = GfxConfig { virtual_size: (64, 36), guard: 8, max_sprites: 64, max_particles: 64, ..Default::default() };
-    let mut h = HeadlessGame::new(&cfg, 1, |ctx| {
+    let mut h = HeadlessGame::without_gpu(&cfg, 1, |ctx| {
         ctx.world.create_terrain(64, 48, Vec2::ZERO, 10).generate(|_, y| (y >= 24).then_some([120, 90, 60, 255]));
         Aims
     })
