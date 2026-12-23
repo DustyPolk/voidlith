@@ -192,6 +192,8 @@ fn a_click_picks_the_smallest_box_and_another_at_the_same_place_the_next() {
     assert_eq!(h.engine.tune_object(), Some((map, 2)));
     click(&mut h, all + Vec2::new(4.0, 0.0));
     assert_eq!(h.engine.tune_object(), Some((map, 5)), "the small box inside the picked large one");
+    h.step();
+    assert_eq!(h.engine.game.reloads, reloads, "picking by clicks writes nothing");
     // A press where the picked object is the smallest box still drags it.
     let lamp = object(&h, map, 5).pos;
     mouse(&mut h, all + Vec2::new(8.0, 0.0), true);
