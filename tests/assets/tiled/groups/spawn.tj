@@ -1,0 +1,18 @@
+{ "object":
+    {
+     "height":4,
+     "id":0,
+     "name":"spawn",
+     "properties":[
+            {
+             "name":"team",
+             "type":"string",
+             "value":"red"
+            }],
+     "rotation":0,
+     "type":"spawn",
+     "visible":true,
+     "width":8
+    },
+ "type":"template"
+}

@@ -1,0 +1,6 @@
+# Names scripts/doc-refs.mjs accepts although the code has no such item. One a line, with
+# the reason after a `#`. Keep this short: most dangling names are stale and get fixed.
+Palette::FromAssets   # the name GLOSSARY.md and code comments give a palette taken from the atlas
+assets/tuning/foresight.json  # written by a game at run time, not in this repo
+tests/smoke.rs  # a file in the game a portable skill sets up, not in this repo
+assets/icon.png  # the window icon `voidlith new` writes into a game, not in this repo

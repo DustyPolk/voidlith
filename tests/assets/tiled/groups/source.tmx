@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="6" height="4" tilewidth="8" tileheight="8" infinite="0" nextlayerid="9" nextobjectid="4">
+ <tileset firstgid="1" source="props.tsx"/>
+ <layer id="1" name="floor" width="6" height="4">
+  <data encoding="csv">
+0,0,0,0,0,0,
+0,0,0,0,0,0,
+0,3,0,4,0,2,
+1,1,1,1,1,1
+</data>
+ </layer>
+ <group id="2" name="shifted" offsetx="8" offsety="-8">
+  <layer id="3" name="moved" width="6" height="4" offsetx="1">
+   <data encoding="csv">
+0,0,0,0,0,0,
+1,0,0,0,0,0,
+0,0,0,0,0,0,
+0,0,0,0,0,0
+</data>
+  </layer>
+  <objectgroup id="8" name="things" offsetx="2" offsety="1">
+   <object id="1" template="crate.tx" x="16" y="16">
+    <properties>
+     <property name="hp" type="int" value="5"/>
+     <property name="loot" value="coin"/>
+    </properties>
+   </object>
+   <object id="2" template="spawn.tx" x="40" y="8"/>
+   <object id="3" name="tree" type="prop" gid="2147483651" x="24" y="32" width="8" height="16"/>
+  </objectgroup>
+ </group>
+ <group id="4" name="back" parallaxx="0.5" opacity="0.5">
+  <layer id="5" name="far" width="6" height="4" parallaxx="0.5" opacity="0.5" offsety="2">
+   <data encoding="csv">
+0,0,0,0,0,4,
+0,0,0,0,0,0,
+0,0,0,0,0,0,
+0,0,0,0,0,0
+</data>
+  </layer>
+  <group id="6" name="hidden" visible="0">
+   <layer id="7" name="ghost" width="6" height="4">
+    <data encoding="csv">
+0,0,0,0,1,0,
+0,0,0,0,0,0,
+0,0,0,0,0,0,
+0,0,0,0,0,0
+</data>
+   </layer>
+  </group>
+ </group>
+</map>

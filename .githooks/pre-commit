@@ -1,0 +1,4 @@
+#!/bin/sh
+# Refuses a commit whose docs name code that is gone.
+root="$(git rev-parse --show-toplevel)"
+node "$root/scripts/doc-refs.mjs"

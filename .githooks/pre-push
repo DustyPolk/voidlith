@@ -1,0 +1,15 @@
+#!/bin/sh
+# Runs scripts/check.mjs before a push; a push that changes only documents runs only the doc
+# checks. The skills are built into the CLI and tested, so they count as code. Enable once per
+# clone:
+#   git config core.hooksPath .githooks
+root="$(git rev-parse --show-toplevel)"
+none="$(git hash-object --stdin </dev/null | tr '0-9a-f' '0')"
+docs=--docs
+while read -r _ new _ old; do
+  [ "$new" = "$none" ] && continue
+  [ "$old" = "$none" ] && old="$(git merge-base "$new" origin/main 2>/dev/null)"
+  files="$(git diff --name-only "$old" "$new" 2>/dev/null)" || { docs=; break; }
+  if [ -z "$old" ] || echo "$files" | grep -v '^skills/' | grep -qv '\.md$' || echo "$files" | grep -q '^skills/'; then docs=; fi
+done
+exec node "$root/scripts/check.mjs" $docs

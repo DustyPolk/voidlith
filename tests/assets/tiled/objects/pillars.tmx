@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="12" height="8" tilewidth="8" tileheight="8" infinite="0" nextlayerid="9" nextobjectid="18">
+ <tileset firstgid="1" source="../tall/ground.tsx"/>
+ <tileset firstgid="3" source="../tall/trees.tsx"/>
+ <tileset firstgid="6" source="../tall/big.tsx"/>
+ <tileset firstgid="7" source="props.tsx"/>
+ <layer id="1" name="ground" width="12" height="8">
+  <data encoding="base64" compression="zlib">
+   eJxjYmBgYETDTATECMlToocUM8nRQ0u3k6MHAFnQAHU=
+  </data>
+ </layer>
+ <objectgroup id="2" name="actors">
+  <properties>
+   <property name="ysort" type="bool" value="true"/>
+  </properties>
+  <object id="15" gid="7" x="40" y="48" width="8" height="16" name="pillar"/>
+  <object id="16" gid="8" x="64" y="48" width="8" height="16" name="crate"/>
+ </objectgroup>
+ <objectgroup id="3" name="markers">
+  <properties>
+   <property name="draw" type="bool" value="false"/>
+  </properties>
+  <object id="17" gid="3" x="8" y="48" width="8" height="16" name="left to the game"/>
+ </objectgroup>
+</map>

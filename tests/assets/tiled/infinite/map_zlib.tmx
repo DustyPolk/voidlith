@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="10" height="10" tilewidth="4" tileheight="4" infinite="1" nextlayerid="4" nextobjectid="2">
+ <tileset firstgid="1" name="set" tilewidth="4" tileheight="4" tilecount="4" columns="4">
+  <image source="../tiles.png" width="16" height="4"/>
+  <tile id="1">
+   <properties>
+    <property name="solid" type="bool" value="true"/>
+   </properties>
+  </tile>
+  <tile id="2">
+   <properties>
+    <property name="emissive" type="float" value="0.5"/>
+   </properties>
+  </tile>
+  <tile id="3">
+   <animation>
+    <frame tileid="3" duration="100"/>
+    <frame tileid="0" duration="100"/>
+   </animation>
+  </tile>
+ </tileset>
+ <layer id="1" name="ground" width="10" height="10">
+  <data encoding="base64" compression="zlib">
+   <chunk x="-48" y="-32" width="16" height="16">
+   eJxjYBgFo2AUkAOYGRgaBtoNlAIAZswAhA==
+  </chunk>
+   <chunk x="-16" y="-16" width="16" height="16">
+   eJxjYBgFo2AU0AMwDrQDsAAABJQAAg==
+  </chunk>
+   <chunk x="-48" y="0" width="16" height="16">
+   eJxjYBjegIkAHgWjYCQDADUgABE=
+  </chunk>
+   <chunk x="-32" y="0" width="16" height="16">
+   eJxjYBjagIlCPApGwUgGAGhAACE=
+  </chunk>
+   <chunk x="-16" y="0" width="16" height="16">
+   eJxjYBjagIlCPApGwUgGAGhAACE=
+  </chunk>
+   <chunk x="0" y="0" width="16" height="16">
+   eJxjYBjagIlCPApGwUgGAGhAACE=
+  </chunk>
+   <chunk x="16" y="0" width="16" height="16">
+   eJxjYBjagIlCPApGwUgGAGhAACE=
+  </chunk>
+   <chunk x="32" y="0" width="16" height="16">
+   eJxjYBjagIkAHgWjYBTgBgA3IAAR
+  </chunk>
+   <chunk x="48" y="32" width="16" height="16">
+   eJxjYBgF1ACMA+2AUTAKyAAABrgAAg==
+  </chunk>
+  </data>
+ </layer>
+ <layer id="2" name="deco" width="10" height="10" offsetx="2" offsety="-1">
+  <data encoding="base64" compression="zlib">
+   <chunk x="-16" y="-16" width="16" height="16">
+   eJxjYBgFo2AUjETAAsQABBAABQ==
+  </chunk>
+  </data>
+ </layer>
+ <objectgroup id="3" name="things">
+  <object id="1" name="hero" type="player" x="-20" y="-8" width="4" height="4"/>
+ </objectgroup>
+</map>

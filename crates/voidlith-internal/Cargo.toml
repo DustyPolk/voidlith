@@ -1,0 +1,118 @@
+[package]
+name = "voidlith-internal"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Internal runtime implementation crate for voidlith; depend on `voidlith` instead."
+
+[dependencies]
+voidlith-sim = { workspace = true }
+voidlith-gfx = { workspace = true }
+voidlith-sound = { workspace = true }
+bytemuck = { workspace = true }
+flate2 = { workspace = true, optional = true }
+gif = { workspace = true, optional = true }
+glam = { workspace = true }
+png = { workspace = true }
+pollster = { workspace = true }
+serde = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
+web-time = { workspace = true }
+wgpu = { workspace = true }
+gilrs = { workspace = true, optional = true }
+cpal = { workspace = true, optional = true }
+rtrb = { workspace = true }
+
+# Native desktop builds opt into windowing through `winit-wayland` / `winit-x11` /
+# `platform-desktop`, so `platform-headless` compiles without `winit` on Linux/macOS/Windows.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+winit = { workspace = true, optional = true }
+notify = { workspace = true, optional = true }
+mlua = { workspace = true, optional = true, features = ["luau-jit"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = { version = "0.2", optional = true }
+
+# The web build: the window loop starts the GPU asynchronously there.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wgpu = { workspace = true, features = ["webgpu"] }
+wasm-bindgen = { workspace = true }
+wasm-bindgen-futures = { workspace = true }
+js-sys = { workspace = true }
+web-sys = { workspace = true, features = ["Window", "Response", "Storage", "Location"] }
+winit = { workspace = true }
+# mlua does not support Luau's JIT backend on WebAssembly (mlua docs/wasm32.md).
+mlua = { workspace = true, optional = true, features = ["luau"] }
+# Sound in a browser through Web Audio; gilrs reads pads there by itself.
+cpal = { workspace = true, optional = true, features = ["wasm-bindgen"] }
+
+[features]
+default = []
+wgpu-vulkan = ["wgpu/vulkan", "voidlith-gfx/wgpu-vulkan"]
+wgpu-gles = ["wgpu/gles", "voidlith-gfx/wgpu-gles"]
+wgpu-dx12 = ["wgpu/dx12", "voidlith-gfx/wgpu-dx12"]
+wgpu-metal = ["wgpu/metal", "voidlith-gfx/wgpu-metal"]
+wgpu-webgpu = ["wgpu/webgpu", "voidlith-gfx/wgpu-webgpu"]
+wgpu-wgsl = ["wgpu/wgsl", "voidlith-gfx/wgpu-wgsl"]
+winit-wayland = ["dep:winit", "winit/wayland", "winit/wayland-dlopen"]
+winit-x11 = ["dep:winit", "winit/x11"]
+winit-wayland-csd = ["winit-wayland", "winit/wayland-csd-adwaita"]
+hot-reload-notices = ["dep:notify"]
+lua = ["dep:mlua", "dep:libc", "sim-world", "sim-actors", "sim-weather"]
+gamepad = ["dep:gilrs"]
+audio = ["dep:cpal"]
+ogg = ["voidlith-sound/ogg"]
+tiled = ["sim-world", "voidlith-sim/tiled"]
+aseprite = ["voidlith-sim/aseprite", "voidlith-gfx/aseprite"]
+tuning = ["voidlith-gfx/tuning"]
+save = ["dep:serde", "dep:serde_json", "dep:flate2", "voidlith-sim/save", "voidlith-gfx/save"]
+clips = ["save", "dep:gif"]
+bugs = ["save"]
+rewind = ["voidlith-sim/rewind"]
+sim-world = ["voidlith-sim/sim-world", "voidlith-gfx/sim-world"]
+sim-actors = ["sim-world", "voidlith-sim/sim-actors", "voidlith-gfx/sim-actors"]
+foresight = ["sim-world", "voidlith-sim/foresight", "voidlith-gfx/gfx-foresight"]
+sim-weather = ["voidlith-sim/sim-weather", "voidlith-gfx/sim-weather"]
+gfx-gi = ["voidlith-gfx/gfx-gi"]
+gfx-fluid = ["voidlith-gfx/gfx-fluid"]
+gfx-water = ["voidlith-gfx/gfx-water"]
+gfx-fog = ["voidlith-gfx/gfx-fog"]
+gfx-volumetrics = ["voidlith-gfx/gfx-volumetrics"]
+gfx-trails = ["voidlith-gfx/gfx-trails"]
+gfx-feedback = ["voidlith-gfx/gfx-feedback"]
+gfx-world-mirrors = ["sim-world", "voidlith-gfx/gfx-world-mirrors"]
+gfx-custom-shaders = ["wgpu-wgsl", "voidlith-gfx/gfx-custom-shaders"]
+gfx-inspect = ["voidlith-gfx/gfx-inspect"]
+gfx-hot-reload = ["wgpu-wgsl", "voidlith-gfx/gfx-hot-reload"]
+gfx-palette-regions = ["voidlith-gfx/gfx-palette-regions"]
+gfx-precompiled-spirv = ["voidlith-gfx/gfx-precompiled-spirv"]
+debug-overlay = ["tuning", "gfx-inspect", "voidlith-sim/debug-overlay", "voidlith-gfx/debug-overlay"]
+platform-headless = [
+    "wgpu-vulkan",
+    "wgpu-gles",
+    "wgpu-dx12",
+    "wgpu-metal",
+    "wgpu-wgsl",
+]
+platform-desktop = [
+    "platform-headless",
+    "winit-wayland",
+    "winit-x11",
+    "winit-wayland-csd",
+]
+game-2d = [
+    "platform-desktop",
+    "tiled",
+    "gfx-world-mirrors",
+    "aseprite",
+    "audio",
+    "ogg",
+    "tuning",
+    "save",
+    "sim-world",
+    "sim-actors",
+    "debug-overlay",
+]
+
+[dev-dependencies]
+lewton = { workspace = true }

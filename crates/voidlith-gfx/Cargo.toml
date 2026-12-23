@@ -1,0 +1,84 @@
+[package]
+name = "voidlith-gfx"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+voidlith-sim = { workspace = true }
+bytemuck = { workspace = true }
+glam = { workspace = true }
+pollster = { workspace = true }
+serde = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
+wgpu = { workspace = true }
+
+# Left out of a browser build, where `noop` would compile `wgpu-core` in beside WebGPU.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+wgpu = { workspace = true, features = ["noop"] }
+
+[build-dependencies]
+naga = { version = "30.0.2", features = ["wgsl-in", "spv-out"], optional = true }
+
+[features]
+default = [
+    "wgpu-vulkan",
+    "wgpu-gles",
+    "wgpu-dx12",
+    "wgpu-metal",
+    "wgpu-webgpu",
+    "wgpu-wgsl",
+    "gfx-gi",
+    "gfx-fluid",
+    "gfx-water",
+    "gfx-fog",
+    "gfx-volumetrics",
+    "gfx-trails",
+    "gfx-feedback",
+    "gfx-world-mirrors",
+    "gfx-custom-shaders",
+    "gfx-inspect",
+    "gfx-hot-reload",
+    "gfx-palette-regions",
+    "gfx-foresight",
+]
+wgpu-vulkan = ["wgpu/vulkan"]
+wgpu-gles = ["wgpu/gles"]
+wgpu-dx12 = ["wgpu/dx12"]
+wgpu-metal = ["wgpu/metal"]
+wgpu-webgpu = ["wgpu/webgpu"]
+wgpu-wgsl = ["wgpu/wgsl"]
+# Optional GPU passes & embedded WGSL shaders. When disabled, each pass
+# adapter collapses to a zero-sized no-op and its WGSL shader text is omitted from `.rodata`.
+gfx-gi = []
+gfx-fluid = []
+gfx-water = []
+gfx-fog = []
+gfx-volumetrics = []
+gfx-trails = []
+gfx-feedback = []
+gfx-world-mirrors = ["sim-world"]
+gfx-custom-shaders = ["wgpu-wgsl", "voidlith-sim/shader-prep"]
+gfx-inspect = []
+gfx-hot-reload = ["wgpu-wgsl"]
+gfx-palette-regions = []
+# Foresight's film (SPEC.md section 6): `Renderer::render_film` and the pass that tells the
+# film from the held present.
+gfx-foresight = ["sim-world"]
+# Opt-in build-time SPIR-V shader adapter for shipping Vulkan builds.
+# Compiles enabled engine WGSL shaders to SPIR-V at build time via `naga` and loads them
+# with `wgpu::Features::PASSTHROUGH_SHADERS` so `wgpu-wgsl` / runtime `naga` can be omitted.
+gfx-precompiled-spirv = ["dep:naga"]
+# Aseprite palette decoding (`.aseprite`, `.ase`).
+aseprite = ["voidlith-sim/aseprite"]
+# JSON-backed live tuning files and live-tunable values (SPEC.md section 18.4).
+tuning = ["dep:serde_json", "voidlith-sim/tuning"]
+# World Save GPU readback (`gpu_save`) and renderer settings serialization (`settings_save`).
+save = ["dep:serde"]
+# Optional engine-managed simulation subsystem mirrors & presentation adapters.
+sim-world = ["voidlith-sim/sim-world"]
+sim-actors = ["sim-world", "voidlith-sim/sim-actors"]
+sim-weather = ["voidlith-sim/sim-weather"]
+# The debug layer (SPEC.md section 18.4): rectangles and text in window pixels after the
+# upscale, drawn by pass 15. Without it `Frame::debug_rect` and `debug_text` record nothing.
+debug-overlay = ["tuning", "gfx-inspect", "voidlith-sim/debug-overlay"]

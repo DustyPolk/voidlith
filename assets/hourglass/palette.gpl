@@ -1,0 +1,46 @@
+GIMP Palette
+Name: Hourglass
+Columns: 8
+#
+# ramp 0a0a12 151627 2b2733 443c45 665248 8a7a72
+# ramp 2b2733 443c45 665248 a3804f d4b27a
+# ramp 1c3a5a 2a6080 4a96b0 8cd0dc
+# ramp 7a1c12 c8401a f08a24 ffd166
+# ramp 151627 1a3d3a 2e8c74 6fe0b0
+# ramp 151627 2a3324 4a5530 7a7a3c d4b27a
+# ramp 0a0a12 2b2733 6a2a30 a8443a c07858
+# ramp 6a2a30 a8443a c07858 ecb48c
+# ramp 0a0a12 151627 232540 34385a 50597a 8a94ad
+# ramp 34385a 6e4a6a c07858 ecb48c eef0e8
+ 10  10  18	0a0a12 rock 0
+ 21  22  39	151627 rock 1
+ 43  39  51	2b2733 rock 2
+ 68  60  69	443c45 rock 3
+102  82  72	665248 rock 4
+138 122 114	8a7a72 rock 5
+163 128  79	a3804f sand 3
+212 178 122	d4b27a sand 4
+ 28  58  90	1c3a5a water 0
+ 42  96 128	2a6080 water 1
+ 74 150 176	4a96b0 water 2
+140 208 220	8cd0dc water 3
+122  28  18	7a1c12 lava 0
+200  64  26	c8401a lava 1
+240 138  36	f08a24 lava 2
+255 209 102	ffd166 lava 3
+ 26  61  58	1a3d3a fungus 1
+ 46 140 116	2e8c74 fungus 2
+111 224 176	6fe0b0 fungus 3
+ 42  51  36	2a3324 foliage 1
+ 74  85  48	4a5530 foliage 2
+122 122  60	7a7a3c foliage 3
+106  42  48	6a2a30 cloth 2
+168  68  58	a8443a cloth 3
+192 120  88	c07858 cloth 4
+236 180 140	ecb48c skin 3
+ 35  37  64	232540 night sky 2
+ 52  56  90	34385a night sky 3
+ 80  89 122	50597a night sky 4
+138 148 173	8a94ad night sky 5
+110  74 106	6e4a6a dawn sky 1
+238 240 232	eef0e8 dawn sky 4

@@ -1,0 +1,78 @@
+{
+ "type": "tileset",
+ "version": "1.10",
+ "tiledversion": "1.11.0",
+ "name": "tiles_room",
+ "image": "tiles_room.png",
+ "imagewidth": 64,
+ "imageheight": 16,
+ "tilewidth": 8,
+ "tileheight": 8,
+ "tilecount": 11,
+ "columns": 8,
+ "margin": 0,
+ "spacing": 0,
+ "tiles": [
+  {
+   "id": 2,
+   "animation": [
+    {
+     "tileid": 2,
+     "duration": 150
+    },
+    {
+     "tileid": 3,
+     "duration": 150
+    },
+    {
+     "tileid": 4,
+     "duration": 150
+    }
+   ],
+   "properties": [
+    {
+     "name": "emissive",
+     "type": "float",
+     "value": 1.2
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "properties": [
+    {
+     "name": "emissive",
+     "type": "float",
+     "value": 1.2
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "properties": [
+    {
+     "name": "emissive",
+     "type": "float",
+     "value": 1.2
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "animation": [
+    {
+     "tileid": 5,
+     "duration": 150
+    },
+    {
+     "tileid": 6,
+     "duration": 150
+    },
+    {
+     "tileid": 7,
+     "duration": 150
+    }
+   ]
+  }
+ ]
+}

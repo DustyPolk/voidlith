@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="12" height="8" tilewidth="8" tileheight="8" infinite="0" nextlayerid="9" nextobjectid="15">
+ <tileset firstgid="1" source="../tall/ground.tsx"/>
+ <tileset firstgid="3" source="../tall/trees.tsx"/>
+ <tileset firstgid="6" source="../tall/big.tsx"/>
+ <tileset firstgid="7" source="props.tsx"/>
+ <layer id="1" name="ground" width="12" height="8">
+  <data encoding="base64" compression="zlib">
+   eJxjYmBgYETDTATECMlToocUM8nRQ0u3k6MHAFnQAHU=
+  </data>
+ </layer>
+ <objectgroup id="2" name="props">
+  <object id="1" gid="3" x="8" y="32" width="8" height="16" name="oak"/>
+  <object id="2" gid="2147483651" x="20" y="32" width="8" height="16" name="across"/>
+  <object id="3" gid="1073741827" x="30" y="32" width="8" height="16" name="down"/>
+  <object id="4" gid="4" x="44" y="32" width="8" height="16" name="pine"/>
+  <object id="5" gid="3" x="56" y="40" width="8" height="16" name="quarter" rotation="90"/>
+  <object id="6" gid="3" x="24" y="56" width="8" height="16" name="back" rotation="270"/>
+  <object id="7" gid="3" x="44" y="48" width="8" height="16" name="upside" rotation="180"/>
+  <object id="8" gid="2147483651" x="4" y="8" width="8" height="16" name="both" rotation="90"/>
+  <object id="9" gid="3" x="72" y="40" width="16" height="32" name="big"/>
+  <object id="10" gid="6" x="80" y="64" width="16" height="24" name="tower"/>
+  <object id="11" gid="2147483652" x="76" y="52" width="8" height="16" name="behind"/>
+  <object id="12" gid="3" x="60" y="64" width="8" height="16" name="hidden" visible="0"/>
+ </objectgroup>
+ <objectgroup id="3" name="filed" draworder="index">
+  <object id="13" gid="3" x="24" y="64" width="8" height="16" name="first"/>
+  <object id="14" gid="4" x="28" y="60" width="8" height="16" name="second"/>
+ </objectgroup>
+</map>

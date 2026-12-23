@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<template>
+ <object name="spawn" type="spawn" width="8" height="4">
+  <properties>
+   <property name="team" value="red"/>
+  </properties>
+ </object>
+</template>

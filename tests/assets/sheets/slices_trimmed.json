@@ -1,0 +1,54 @@
+{ "frames": [
+   {
+    "filename": "slices 0.aseprite",
+    "frame": { "x": 1, "y": 1, "w": 26, "h": 20 },
+    "rotated": false,
+    "trimmed": true,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 26, "h": 20 },
+    "sourceSize": { "w": 32, "h": 24 },
+    "duration": 100
+   },
+   {
+    "filename": "slices 1.aseprite",
+    "frame": { "x": 1, "y": 1, "w": 26, "h": 20 },
+    "rotated": false,
+    "trimmed": true,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 26, "h": 20 },
+    "sourceSize": { "w": 32, "h": 24 },
+    "duration": 100
+   },
+   {
+    "filename": "slices 2.aseprite",
+    "frame": { "x": 1, "y": 1, "w": 26, "h": 20 },
+    "rotated": false,
+    "trimmed": true,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 26, "h": 20 },
+    "sourceSize": { "w": 32, "h": 24 },
+    "duration": 100
+   },
+   {
+    "filename": "slices 3.aseprite",
+    "frame": { "x": 1, "y": 1, "w": 26, "h": 20 },
+    "rotated": false,
+    "trimmed": true,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 26, "h": 20 },
+    "sourceSize": { "w": 32, "h": 24 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "http://www.aseprite.org/",
+  "version": "1.3.18.6-x64",
+  "image": "slices_trimmed.png",
+  "format": "RGBA8888",
+  "size": { "w": 28, "h": 22 },
+  "scale": "1",
+  "frameTags": [
+  ],
+  "slices": [
+   { "name": "hitbox", "keys": [{ "frame": 0, "bounds": {"x": 16, "y": 2, "w": 4, "h": 4 } }, { "frame": 3, "bounds": {"x": 20, "y": 6, "w": 4, "h": 4 } }] },
+   { "name": "hitbox", "data": "weak", "keys": [{ "frame": 0, "bounds": {"x": 16, "y": 14, "w": 6, "h": 3 } }] },
+   { "name": "box", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 0, "w": 12, "h": 12 }, "center": {"x": 4, "y": 4, "w": 4, "h": 4 } }] }
+  ]
+ }
+}

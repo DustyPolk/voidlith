@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="16" height="12" tilewidth="8" tileheight="8" infinite="0" nextlayerid="20" nextobjectid="10">
+ <tileset firstgid="1" source="../tall/ground.tsx"/>
+ <tileset firstgid="3" source="../tall/trees.tsx"/>
+ <group id="3" name="dusk" tintcolor="#80ffff">
+ <layer id="4" name="ground" width="16" height="12" tintcolor="#ff8080">
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+1,1,1,2,1,1,1,1,2,1,1,1,1,2,1,1,
+1,1,1,1,2,1,1,1,1,2,1,1,1,1,2,1,
+2,1,1,1,1,2,1,1,1,1,2,1,1,1,1,2,
+1,2,1,1,1,1,2,1,1,1,1,2,1,1,1,1
+</data>
+ </layer>
+ </group>
+ <objectgroup id="5" name="props" tintcolor="#8080ff">
+  <object id="1" name="oak" gid="3" x="8" y="32" width="8" height="16"/>
+  <object id="2" name="pine" gid="4" x="40" y="40" width="8" height="16"/>
+  <object id="3" name="far" gid="3" x="88" y="36" width="8" height="16"/>
+ </objectgroup>
+</map>

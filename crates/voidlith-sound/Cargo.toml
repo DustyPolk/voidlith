@@ -1,0 +1,13 @@
+[package]
+name = "voidlith-sound"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pure-Rust sound file decoders (WAV, Ogg Vorbis) shared by the engine and the voidlith CLI."
+
+[dependencies]
+lewton = { workspace = true, optional = true }
+
+[features]
+default = []
+ogg = ["dep:lewton"]

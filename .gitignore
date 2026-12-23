@@ -1,0 +1,7 @@
+/target
+/clips/
+
+
+# Tiled keeps its editor state (open files, zoom, scroll) here
+*.tiled-session
+__pycache__/

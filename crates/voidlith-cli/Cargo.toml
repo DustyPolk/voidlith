@@ -1,0 +1,26 @@
+[package]
+name = "voidlith-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pure-Rust, zero-GPU companion CLI for voidlith authoring, validation, and inspection (ADR-0013)."
+
+[[bin]]
+name = "voidlith"
+path = "src/main.rs"
+
+[dependencies]
+voidlith-sound = { workspace = true, features = ["ogg"] }
+voidlith-sim = { workspace = true, features = ["save", "tiled", "aseprite", "sim-world", "sim-actors", "sim-weather", "tuning", "shader-prep-embedded"] }
+flate2 = { workspace = true }
+glam = { workspace = true }
+mlua = { workspace = true, optional = true, features = ["luau-jit"] }
+naga = { version = "30.0.2", default-features = false, features = ["wgsl-in"] }
+png = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[features]
+default = []
+# Enables `.luau` script syntax/bytecode compilation checks in `voidlith check`.
+lua = ["dep:mlua"]

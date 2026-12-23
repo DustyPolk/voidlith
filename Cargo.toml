@@ -1,0 +1,302 @@
+[workspace]
+members = [
+    "crates/voidlith-sim",
+    "crates/voidlith-gfx",
+    "crates/voidlith-sound",
+    "crates/voidlith-internal",
+    "crates/voidlith-dylib",
+    "crates/voidlith-cli",
+    ".",
+]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+voidlith-sim = { path = "crates/voidlith-sim" }
+voidlith-sound = { path = "crates/voidlith-sound", default-features = false }
+voidlith-gfx = { path = "crates/voidlith-gfx", default-features = false }
+voidlith-internal = { path = "crates/voidlith-internal", default-features = false }
+voidlith-dylib = { path = "crates/voidlith-dylib" }
+asefile = "0.3"
+bytemuck = { version = "1", features = ["derive"] }
+glam = { version = "0.34", features = ["bytemuck"] }
+png = "0.18"
+# Clips written as one looping GIF.
+gif = "0.14"
+pollster = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+# Tiled's XML maps and tilesets (`.tmx` and `.tsx`).
+roxmltree = "0.21"
+# Tiled layer data compressed with zlib or gzip; pure Rust through miniz_oxide.
+flate2 = "1"
+# Tiled layer data compressed with zstd; pure Rust.
+ruzstd = "0.9"
+wgpu = { version = "30", default-features = false, features = ["std", "parking_lot"] }
+mlua = "0.12.3"
+winit = { version = "0.30", default-features = false, features = ["rwh_06"] }
+gilrs = "0.11"
+cpal = "0.18"
+rtrb = "0.4"
+lewton = "0.10"
+# `Instant` that works in a browser too (SPEC.md section 3); on other
+# targets it is `std::time`.
+web-time = "1"
+notify = "9.0"
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = ["console"] }
+
+[package]
+name = "voidlith"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "A library for 2D pixel-art games: GPU lighting, deterministic simulation, one palette."
+repository = "https://github.com/DustyPolk/voidlith"
+
+[dependencies]
+voidlith-internal = { workspace = true }
+voidlith-dylib = { workspace = true, optional = true }
+
+[features]
+default = [
+    "wgpu-vulkan",
+    "wgpu-gles",
+    "wgpu-dx12",
+    "wgpu-metal",
+    "wgpu-webgpu",
+    "wgpu-wgsl",
+    "winit-wayland",
+    "winit-x11",
+    "winit-wayland-csd",
+    "lua",
+    "gamepad",
+    "audio",
+    "ogg",
+    "tiled",
+    "aseprite",
+    "tuning",
+    "save",
+    "clips",
+    "bugs",
+    "rewind",
+    "sim-world",
+    "sim-actors",
+    "sim-weather",
+    "foresight",
+    "gfx-gi",
+    "gfx-fluid",
+    "gfx-water",
+    "gfx-fog",
+    "gfx-volumetrics",
+    "gfx-trails",
+    "gfx-feedback",
+    "gfx-world-mirrors",
+    "gfx-custom-shaders",
+    "gfx-inspect",
+    "gfx-hot-reload",
+    "gfx-palette-regions",
+    "debug-overlay",
+    "hot-reload-notices",
+]
+# Dynamic linking for fast iterative development builds (Bevy-style, SPEC.md section 3.3).
+# Compiles `voidlith-internal` and its transitive dependencies once into `libvoidlith_dylib`
+# so game edits skip statically relinking the engine. Opt-in and development only — do not enable
+# for shipping release builds, `voidlith package`, or `voidlith web`.
+dynamic-linking = ["dep:voidlith-dylib"]
+
+# GPU backends and WGSL compiler through wgpu (SPEC.md section 3.3). All are on by default;
+# disable unused backends with `default-features = false` for lean shipping builds.
+wgpu-vulkan = ["voidlith-internal/wgpu-vulkan"]
+wgpu-gles = ["voidlith-internal/wgpu-gles"]
+wgpu-dx12 = ["voidlith-internal/wgpu-dx12"]
+wgpu-metal = ["voidlith-internal/wgpu-metal"]
+wgpu-webgpu = ["voidlith-internal/wgpu-webgpu"]
+wgpu-wgsl = ["voidlith-internal/wgpu-wgsl"]
+# Windowing backends through winit (SPEC.md section 3.3). Omitting `winit-wayland-csd` drops
+# the Adwaita software CSD rasterizer (`sctk-adwaita`, `tiny-skia`, `ttf-parser`).
+winit-wayland = ["voidlith-internal/winit-wayland"]
+winit-x11 = ["voidlith-internal/winit-x11"]
+winit-wayland-csd = ["winit-wayland", "voidlith-internal/winit-wayland-csd"]
+# Hot reload sees a save on the next frame through the system's file notices (SPEC.md 10.4).
+# Off, and on the web, it looks at the watched files every 30 displayed frames.
+hot-reload-notices = ["voidlith-internal/hot-reload-notices"]
+# Luau scripting for actors (SPEC.md section 14).
+lua = ["sim-world", "sim-actors", "sim-weather", "voidlith-internal/lua"]
+# Gamepads through gilrs (SPEC.md section 16.1). Without it, pad buttons and axes can
+# still be bound and set by hand; nothing reads a real pad.
+gamepad = ["voidlith-internal/gamepad"]
+# OS sound device output through cpal (SPEC.md section 16.2). Pure-CPU Audio, offline
+# rendering (`Audio::offline` / `AudioOutput`), and `rtrb` command queues are always built;
+# without this feature only hardware device opening (`open_device` / `resume_device`) is omitted.
+audio = ["voidlith-internal/audio"]
+# Ogg Vorbis sound files (SPEC.md section 16.2), decoded at load or, when streamed, while they play, by
+# `voidlith-sound` (lewton). Without it `Sound::from_ogg` returns an error and WAV files still load.
+ogg = ["voidlith-internal/ogg"]
+# Tiled map/tileset loading (`.tmj`, `.tmx`, `.tsj`, `.tsx`, `.world`) and engine Levels (ADR-0006).
+tiled = ["sim-world", "voidlith-internal/tiled"]
+# Aseprite sprite sheet and palette decoding (`.aseprite`, `.ase`). Without it PNG decoding
+# still works and Aseprite palette/image loaders return an error.
+aseprite = ["voidlith-internal/aseprite"]
+# JSON-backed live tuning files and live-tunable values (SPEC.md section 18.4). Without it
+# `tune*` calls return their defaults with zero overhead and `voidlith-gfx` drops `serde_json`.
+tuning = ["voidlith-internal/tuning"]
+# Persistent World Save (ADR-0004): `.vlsave` serialization, GPU readback, and rolling checkpoints.
+save = ["voidlith-internal/save"]
+# Rolling GIF/PNG clip recording (SPEC.md section 18.5). Implies `save` for checkpoint acceleration.
+clips = ["save", "voidlith-internal/clips"]
+# One-file `.vlbug` bug report capture and replay (SPEC.md section 18.6). Implies `save`.
+bugs = ["save", "voidlith-internal/bugs"]
+# In-session `Snapshot`s, `Rewind` rings, gameplay rewind, and debug time controls (SPEC.md 15.2, 18.3).
+rewind = ["voidlith-internal/rewind"]
+# Destructible terrain, Terrain Liquid, Moving Solids, Fragments, Wave Field, and pathfinding (`World`).
+sim-world = ["voidlith-internal/sim-world"]
+# Fixed-capacity actor pool, sensing, burning, and gameplay noise propagation (`Actors`). Implies `sim-world`.
+sim-actors = ["sim-world", "voidlith-internal/sim-actors"]
+# Foresight (SPEC.md section 6): a film of how the held world would play out if an action
+# happened now. Without it `Ctx::foresee` does nothing and `Ctx::commit_foresight` still runs
+# the action, so a game plays the same.
+foresight = ["sim-world", "voidlith-internal/foresight"]
+# Deterministic weather simulation (`WeatherSim`), sky/rain/snow/lightning presentation, and weather audio.
+sim-weather = ["voidlith-internal/sim-weather"]
+# Optional GPU passes & embedded WGSL shaders. All are on by default;
+# when disabled, each pass adapter collapses to a zero-sized no-op and its WGSL text is omitted.
+gfx-gi = ["voidlith-internal/gfx-gi"]
+gfx-fluid = ["voidlith-internal/gfx-fluid"]
+gfx-water = ["voidlith-internal/gfx-water"]
+gfx-fog = ["voidlith-internal/gfx-fog"]
+gfx-volumetrics = ["voidlith-internal/gfx-volumetrics"]
+gfx-trails = ["voidlith-internal/gfx-trails"]
+gfx-feedback = ["voidlith-internal/gfx-feedback"]
+gfx-world-mirrors = ["sim-world", "voidlith-internal/gfx-world-mirrors"]
+gfx-custom-shaders = ["wgpu-wgsl", "voidlith-internal/gfx-custom-shaders"]
+gfx-inspect = ["voidlith-internal/gfx-inspect"]
+gfx-hot-reload = ["wgpu-wgsl", "voidlith-internal/gfx-hot-reload"]
+gfx-palette-regions = ["voidlith-internal/gfx-palette-regions"]
+# Opt-in build-time SPIR-V shader adapter for shipping Vulkan builds.
+# Not in `default`: default builds continue using the WGSL adapter for dev, hot-reload, and web.
+gfx-precompiled-spirv = ["voidlith-internal/gfx-precompiled-spirv"]
+
+# The debug layer (SPEC.md section 18.4): rectangles and text in window pixels after the
+# upscale, drawn by pass 15. Without it `Frame::debug_rect` and `debug_text` record nothing.
+debug-overlay = ["tuning", "gfx-inspect", "voidlith-internal/debug-overlay"]
+
+# Additive composite presets for opting out of `default` without assembling backend lists by hand
+# (SPEC.md section 3.3). `default` stays unchanged.
+platform-headless = [
+    "wgpu-vulkan",
+    "wgpu-gles",
+    "wgpu-dx12",
+    "wgpu-metal",
+    "wgpu-wgsl",
+]
+platform-desktop = [
+    "platform-headless",
+    "winit-wayland",
+    "winit-x11",
+    "winit-wayland-csd",
+]
+game-2d = [
+    "platform-desktop",
+    "tiled",
+    "gfx-world-mirrors",
+    "aseprite",
+    "audio",
+    "ogg",
+    "tuning",
+    "save",
+    "sim-world",
+    "sim-actors",
+    "debug-overlay",
+]
+
+# Thin LTO: sprite recording 10% faster (SPEC.md 19.5). One codegen unit is left out: it
+# made `light_at` 27% slower. A library's profile does not reach a game built in its own
+# workspace, which sets the same line itself (SPEC.md 19.4).
+[profile.release]
+lto = "thin"
+
+# Size-optimized shipping profile: `cargo build --profile release-min`.
+# Keeps `[profile.release]` unchanged for benchmarks (SPEC.md 19.4, 19.5).
+[profile.release-min]
+inherits = "release"
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# The release build with line tables, for a profiler: `cargo build --profile profiling`.
+[profile.profiling]
+inherits = "release"
+debug = "line-tables-only"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+debug = "line-tables-only"
+
+# Fast-iteration development profile (`cargo run --profile dev-fast --features dynamic-linking --example <name>`).
+# Skips LLVM optimization passes and ThinLocal LTO on game/example code and limits debug info to
+# line tables, while keeping engine simulation and rendering optimized inside `libvoidlith_dylib`.
+[profile.dev-fast]
+inherits = "dev"
+opt-level = 0
+debug = "line-tables-only"
+
+[profile.dev-fast.package."*"]
+opt-level = 3
+debug = "line-tables-only"
+
+[profile.dev-fast.package.voidlith-sim]
+opt-level = 2
+
+[profile.dev-fast.package.voidlith-gfx]
+opt-level = 2
+
+[profile.dev-fast.package.voidlith-sound]
+opt-level = 2
+
+[profile.dev-fast.package.voidlith-internal]
+opt-level = 1
+
+[[example]]
+name = "game"
+required-features = ["tiled", "aseprite", "save", "clips", "bugs", "rewind", "lua", "sim-world", "sim-actors", "sim-weather"]
+
+[[example]]
+name = "hourglass"
+required-features = ["tiled", "aseprite", "save", "clips", "rewind", "sim-world", "sim-actors", "sim-weather"]
+
+[[example]]
+name = "scripted"
+required-features = ["tiled", "aseprite", "lua", "sim-world", "sim-actors"]
+
+[[example]]
+name = "showcase"
+required-features = ["tiled", "rewind", "lua", "sim-world", "sim-actors", "sim-weather", "debug-overlay"]
+
+[[example]]
+name = "topdown"
+required-features = ["sim-world", "sim-actors"]
+
+[dev-dependencies]
+voidlith-sim = { workspace = true }
+bytemuck = { workspace = true }
+flate2 = { workspace = true }
+gif = { workspace = true }
+glam = { workspace = true }
+lewton = { workspace = true }
+png = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+web-time = { workspace = true }
+wgpu = { workspace = true }

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="16" height="12" tilewidth="8" tileheight="8" infinite="0" nextlayerid="20" nextobjectid="10">
+ <tileset firstgid="1" source="../tall/ground.tsx"/>
+ <tileset firstgid="3" source="../tall/trees.tsx"/>
+ <imagelayer id="1" name="missing" offsetx="0" offsety="0">
+  <image source="nothere.png" width="32" height="32"/>
+ </imagelayer>
+ <imagelayer id="2" name="photo" offsetx="0" offsety="0">
+  <image source="photo.jpg" width="32" height="32"/>
+ </imagelayer>
+ <layer id="3" name="ground" width="16" height="12">
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+1,1,1,2,1,1,1,1,2,1,1,1,1,2,1,1,
+1,1,1,1,2,1,1,1,1,2,1,1,1,1,2,1,
+2,1,1,1,1,2,1,1,1,1,2,1,1,1,1,2,
+1,2,1,1,1,1,2,1,1,1,1,2,1,1,1,1
+</data>
+ </layer>
+</map>

@@ -1,0 +1,13 @@
+{
+    "onlyShowAdjacentMaps": false,
+    "patterns": [
+        {
+            "regexp": "s_(\\d+)_(\\d+)\\.tmj",
+            "multiplierX": 160,
+            "multiplierY": 120,
+            "mapWidth": 160,
+            "mapHeight": 120
+        }
+    ],
+    "type": "world"
+}

@@ -1,0 +1,246 @@
+{
+ "tileset_data": {
+  "tiles": [
+   {
+    "name": "wang_13",
+    "corners": {
+     "NE": "upper",
+     "NW": "upper",
+     "SE": "upper",
+     "SW": "lower"
+    },
+    "bounding_box": {
+     "x": 0,
+     "y": 0,
+     "width": 16,
+     "height": 16
+    }
+   },
+   {
+    "name": "wang_10",
+    "corners": {
+     "NE": "lower",
+     "NW": "upper",
+     "SE": "lower",
+     "SW": "upper"
+    },
+    "bounding_box": {
+     "x": 16,
+     "y": 0,
+     "width": 16,
+     "height": 16
+    }
+   },
+   {
+    "name": "wang_4",
+    "corners": {
+     "NE": "upper",
+     "NW": "lower",
+     "SE": "lower",
+     "SW": "lower"
+    },
+    "bounding_box": {
+     "x": 32,
+     "y": 0,
+     "width": 16,
+     "height": 16
+    }
+   },
+   {
+    "name": "wang_12",
+    "corners": {
+     "NE": "upper",
+     "NW": "upper",
+     "SE": "lower",
+     "SW": "lower"
+    },
+    "bounding_box": {
+     "x": 48,
+     "y": 0,
+     "width": 16,
+     "height": 16
+    }
+   },
+   {
+    "name": "wang_6",
+    "corners": {
+     "NE": "upper",
+     "NW": "lower",
+     "SE": "lower",
+     "SW": "upper"
+    },
+    "bounding_box": {
+     "x": 0,
+     "y": 16,
+     "width": 16,
+     "height": 16
+    }
+   },
+   {
+    "name": "wang_8",
+    "corners": {
+     "NE": "lower",
+     "NW": "upper",
+     "SE": "lower",
+     "SW": "lower"
+    },
+    "bounding_box": {
+     "x": 16,
+     "y": 16,
+     "width": 16,
+     "height": 16
+    }
+   },
+   {
+    "name": "wang_0",
+    "corners": {
+     "NE": "lower",
+     "NW": "lower",
+     "SE": "lower",
+     "SW": "lower"
+    },
+    "bounding_box": {
+     "x": 32,
+     "y": 16,
+     "width": 16,
+     "height": 16
+    }
+   },
+   {
+    "name": "wang_1",
+    "corners": {
+     "NE": "lower",
+     "NW": "lower",
+     "SE": "upper",
+     "SW": "lower"
+    },
+    "bounding_box": {
+     "x": 48,
+     "y": 16,
+     "width": 16,
+     "height": 16
+    }
+   },
+   {
+    "name": "wang_11",
+    "corners": {
+     "NE": "lower",
+     "NW": "upper",
+     "SE": "upper",
+     "SW": "upper"
+    },
+    "bounding_box": {
+     "x": 0,
+     "y": 32,
+     "width": 16,
+     "height": 16
+    }
+   },
+   {
+    "name": "wang_3",
+    "corners": {
+     "NE": "lower",
+     "NW": "lower",
+     "SE": "upper",
+     "SW": "upper"
+    },
+    "bounding_box": {
+     "x": 16,
+     "y": 32,
+     "width": 16,
+     "height": 16
+    }
+   },
+   {
+    "name": "wang_2",
+    "corners": {
+     "NE": "lower",
+     "NW": "lower",
+     "SE": "lower",
+     "SW": "upper"
+    },
+    "bounding_box": {
+     "x": 32,
+     "y": 32,
+     "width": 16,
+     "height": 16
+    }
+   },
+   {
+    "name": "wang_5",
+    "corners": {
+     "NE": "upper",
+     "NW": "lower",
+     "SE": "upper",
+     "SW": "lower"
+    },
+    "bounding_box": {
+     "x": 48,
+     "y": 32,
+     "width": 16,
+     "height": 16
+    }
+   },
+   {
+    "name": "wang_15",
+    "corners": {
+     "NE": "upper",
+     "NW": "upper",
+     "SE": "upper",
+     "SW": "upper"
+    },
+    "bounding_box": {
+     "x": 0,
+     "y": 48,
+     "width": 16,
+     "height": 16
+    }
+   },
+   {
+    "name": "wang_14",
+    "corners": {
+     "NE": "upper",
+     "NW": "upper",
+     "SE": "lower",
+     "SW": "upper"
+    },
+    "bounding_box": {
+     "x": 16,
+     "y": 48,
+     "width": 16,
+     "height": 16
+    }
+   },
+   {
+    "name": "wang_9",
+    "corners": {
+     "NE": "lower",
+     "NW": "upper",
+     "SE": "upper",
+     "SW": "lower"
+    },
+    "bounding_box": {
+     "x": 32,
+     "y": 48,
+     "width": 16,
+     "height": 16
+    }
+   },
+   {
+    "name": "wang_7",
+    "corners": {
+     "NE": "upper",
+     "NW": "lower",
+     "SE": "upper",
+     "SW": "upper"
+    },
+    "bounding_box": {
+     "x": 48,
+     "y": 48,
+     "width": 16,
+     "height": 16
+    }
+   }
+  ]
+ }
+}

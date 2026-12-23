@@ -1,0 +1,366 @@
+{
+    "automappingRulesFile": "",
+    "commands": [],
+    "compatibilityVersion": 1100,
+    "extensionsPath": "extensions",
+    "folders": [
+        ".."
+    ],
+    "properties": [],
+    "propertyTypes": [
+        {
+            "id": 1,
+            "name": "light_kind",
+            "type": "enum",
+            "storageType": "string",
+            "values": [
+                "point",
+                "spot"
+            ],
+            "valuesAsFlags": false
+        },
+        {
+            "id": 2,
+            "name": "light_shadow",
+            "type": "enum",
+            "storageType": "string",
+            "values": [
+                "none",
+                "hard",
+                "soft"
+            ],
+            "valuesAsFlags": false
+        },
+        {
+            "id": 14,
+            "name": "map_view",
+            "type": "enum",
+            "storageType": "string",
+            "values": [
+                "side",
+                "top"
+            ],
+            "valuesAsFlags": false
+        },
+        {
+            "id": 3,
+            "name": "tile",
+            "type": "class",
+            "color": "#ff808080",
+            "drawFill": true,
+            "useAs": [
+                "tile",
+                "tileset"
+            ],
+            "members": [
+                {
+                    "name": "aseprite",
+                    "type": "file",
+                    "value": ""
+                },
+                {
+                    "name": "emissive",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "material",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "normals",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "passable",
+                    "type": "bool",
+                    "value": false
+                },
+                {
+                    "name": "solid",
+                    "type": "bool",
+                    "value": false
+                }
+            ]
+        },
+        {
+            "id": 4,
+            "name": "tile_layer",
+            "type": "class",
+            "color": "#ff808080",
+            "drawFill": true,
+            "useAs": [
+                "layer"
+            ],
+            "members": [
+                {
+                    "name": "layer",
+                    "type": "int",
+                    "value": -1
+                },
+                {
+                    "name": "material",
+                    "type": "file",
+                    "value": ""
+                },
+                {
+                    "name": "passable",
+                    "type": "bool",
+                    "value": false
+                },
+                {
+                    "name": "solid",
+                    "type": "bool",
+                    "value": false
+                },
+                {
+                    "name": "terrain",
+                    "type": "bool",
+                    "value": false
+                }
+            ]
+        },
+        {
+            "id": 5,
+            "name": "object_layer",
+            "type": "class",
+            "color": "#ff808080",
+            "drawFill": true,
+            "useAs": [
+                "layer"
+            ],
+            "members": [
+                {
+                    "name": "draw",
+                    "type": "bool",
+                    "value": true
+                },
+                {
+                    "name": "layer",
+                    "type": "int",
+                    "value": -1
+                },
+                {
+                    "name": "ysort",
+                    "type": "bool",
+                    "value": false
+                }
+            ]
+        },
+        {
+            "id": 6,
+            "name": "player",
+            "type": "class",
+            "color": "#ff3fbf5f",
+            "drawFill": true,
+            "useAs": [
+                "object"
+            ],
+            "members": [
+                {
+                    "name": "behaviour",
+                    "type": "string",
+                    "value": "player"
+                },
+                {
+                    "name": "sheet",
+                    "type": "string",
+                    "value": "player"
+                },
+                {
+                    "name": "tags",
+                    "type": "string",
+                    "value": "player"
+                }
+            ]
+        },
+        {
+            "id": 7,
+            "name": "spawn",
+            "type": "class",
+            "color": "#ffd0603f",
+            "drawFill": true,
+            "useAs": [
+                "object"
+            ],
+            "members": [
+                {
+                    "name": "behaviour",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "sheet",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "tags",
+                    "type": "string",
+                    "value": ""
+                }
+            ]
+        },
+        {
+            "id": 8,
+            "name": "light",
+            "type": "class",
+            "color": "#fff9b83a",
+            "drawFill": true,
+            "useAs": [
+                "object"
+            ],
+            "members": [
+                {
+                    "name": "angle",
+                    "type": "float",
+                    "value": 60
+                },
+                {
+                    "name": "color",
+                    "type": "color",
+                    "value": "#ffffffff"
+                },
+                {
+                    "name": "direction",
+                    "type": "float",
+                    "value": 90
+                },
+                {
+                    "name": "height",
+                    "type": "float",
+                    "value": 12
+                },
+                {
+                    "name": "intensity",
+                    "type": "float",
+                    "value": 1
+                },
+                {
+                    "name": "kind",
+                    "type": "string",
+                    "value": "point",
+                    "propertyType": "light_kind"
+                },
+                {
+                    "name": "radius",
+                    "type": "float",
+                    "value": 64
+                },
+                {
+                    "name": "shadow",
+                    "type": "string",
+                    "value": "soft",
+                    "propertyType": "light_shadow"
+                },
+                {
+                    "name": "softness",
+                    "type": "float",
+                    "value": 8
+                }
+            ]
+        },
+        {
+            "id": 9,
+            "name": "sound",
+            "type": "class",
+            "color": "#ff5fa0e0",
+            "drawFill": true,
+            "useAs": [
+                "object",
+                "property"
+            ],
+            "members": [
+                {
+                    "name": "file",
+                    "type": "file",
+                    "value": ""
+                },
+                {
+                    "name": "pitch",
+                    "type": "float",
+                    "value": 1
+                },
+                {
+                    "name": "volume",
+                    "type": "float",
+                    "value": 1
+                }
+            ]
+        },
+        {
+            "id": 10,
+            "name": "door",
+            "type": "class",
+            "color": "#ffa07040",
+            "drawFill": true,
+            "useAs": [
+                "object"
+            ],
+            "members": [
+                {
+                    "name": "map",
+                    "type": "file",
+                    "value": ""
+                },
+                {
+                    "name": "to",
+                    "type": "string",
+                    "value": ""
+                }
+            ]
+        },
+        {
+            "id": 11,
+            "name": "bubble",
+            "type": "class",
+            "color": "#ffb07fe0",
+            "drawFill": true,
+            "useAs": [
+                "object"
+            ],
+            "members": [
+                {
+                    "name": "rate",
+                    "type": "float",
+                    "value": 0.5
+                }
+            ]
+        },
+        {
+            "id": 12,
+            "name": "entry",
+            "type": "class",
+            "color": "#ff40c0a0",
+            "drawFill": true,
+            "useAs": [
+                "object"
+            ],
+            "members": []
+        },
+        {
+            "id": 13,
+            "name": "solid",
+            "type": "class",
+            "color": "#ff707080",
+            "drawFill": true,
+            "useAs": [
+                "object"
+            ],
+            "members": [
+                {
+                    "name": "behaviour",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "color",
+                    "type": "color",
+                    "value": "#ff70707c"
+                }
+            ]
+        }
+    ]
+}

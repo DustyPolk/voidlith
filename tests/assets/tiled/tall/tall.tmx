@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="12" height="8" tilewidth="8" tileheight="8" infinite="0" nextlayerid="3" nextobjectid="1">
+ <tileset firstgid="1" source="ground.tsx"/>
+ <tileset firstgid="3" source="trees.tsx"/>
+ <tileset firstgid="6" source="big.tsx"/>
+ <layer id="1" name="ground" width="12" height="8">
+  <data encoding="base64" compression="zlib">
+   eJxjYmBgYETDTATECMlToocUM8nRQ0u3k6MHAFnQAHU=
+  </data>
+ </layer>
+ <layer id="2" name="things" width="12" height="8">
+  <data encoding="base64" compression="zlib">
+   eJxjYKA/YGNgcMAnzwylWTDFE7CpR1eHz0xiABvEzAYc5jQAsQMQK2AzkxmifwGxdgEAPLcC1w==
+  </data>
+ </layer>
+</map>

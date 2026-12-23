@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="16" height="12" tilewidth="8" tileheight="8" infinite="0" nextlayerid="3" nextobjectid="8">
+ <tileset firstgid="1" name="floor" tilewidth="8" tileheight="8" tilecount="1" columns="1">
+  <image source="floor.png" width="8" height="8"/>
+ </tileset>
+ <layer id="1" name="floor" class="tile_layer" width="16" height="12">
+  <data encoding="csv">
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+</data>
+ </layer>
+ <objectgroup id="2" name="things" class="object_layer">
+  <properties>
+   <property name="ysort" type="bool" value="true"/>
+  </properties>
+  <object id="1" name="hero" type="player" x="8" y="8" width="8" height="8">
+   <properties>
+    <property name="tags" value="player,hero"/>
+   </properties>
+  </object>
+  <object id="2" name="slime" type="spawn" x="24" y="8" width="8" height="8">
+   <properties>
+    <property name="behaviour" value="slime"/>
+    <property name="cry" type="class" propertytype="sound">
+     <properties>
+      <property name="file" type="file" value="cry.wav"/>
+     </properties>
+    </property>
+    <property name="follows" type="object" value="1"/>
+    <property name="sheet" value="slime"/>
+    <property name="tags" value="enemy"/>
+   </properties>
+  </object>
+  <object id="3" name="lamp" type="light" x="32" y="48">
+   <point/>
+  </object>
+  <object id="4" name="beam" type="light" x="96" y="48">
+   <properties>
+    <property name="angle" type="float" value="90"/>
+    <property name="color" type="color" value="#ff40c0ff"/>
+    <property name="direction" type="float" value="180"/>
+    <property name="kind" propertytype="light_kind" value="spot"/>
+    <property name="radius" type="float" value="40"/>
+    <property name="shadow" propertytype="light_shadow" value="none"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="5" name="hum" type="sound" x="64" y="8" width="8" height="8">
+   <properties>
+    <property name="file" type="file" value="hum.wav"/>
+    <property name="volume" type="float" value="0.5"/>
+   </properties>
+  </object>
+  <object id="6" name="exit" type="door" x="112" y="80" width="8" height="16">
+   <properties>
+    <property name="map" type="file" value="other.tmx"/>
+    <property name="to" value="entry"/>
+   </properties>
+  </object>
+  <object id="7" name="slow" type="bubble" x="48" y="64" width="32" height="32">
+   <properties>
+    <property name="rate" type="float" value="0.25"/>
+   </properties>
+   <ellipse/>
+  </object>
+ </objectgroup>
+</map>

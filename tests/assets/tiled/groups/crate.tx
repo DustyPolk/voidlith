@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<template>
+ <tileset firstgid="1" source="props.tsx"/>
+ <object name="crate" type="crate" gid="1" width="8" height="8">
+  <properties>
+   <property name="hp" type="int" value="3"/>
+   <property name="kind" value="wood"/>
+  </properties>
+ </object>
+</template>

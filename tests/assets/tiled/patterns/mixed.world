@@ -1,0 +1,20 @@
+{
+    "maps": [
+        {
+            "fileName": "map_1_0.tmj",
+            "height": 48,
+            "width": 64,
+            "x": 200,
+            "y": 100
+        }
+    ],
+    "onlyShowAdjacentMaps": false,
+    "patterns": [
+        {
+            "regexp": "map_(\\d+)_(\\d+)\\.tmj",
+            "multiplierX": 64,
+            "multiplierY": 48
+        }
+    ],
+    "type": "world"
+}

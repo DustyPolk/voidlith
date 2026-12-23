@@ -1,0 +1,14 @@
+GIMP Palette
+Name: Lamps
+Columns: 4
+# Ramps for ramp-aware lighting, dark to light:
+# ramp 1a0f14 5c2a2a a8503a e89a5c
+# ramp 10182c 2c4470 5a8cc0
+ 26  15  20	shadow
+ 92  42  42	brick
+168  80  58	rust
+232 154  92	flame
+ 16  24  44	night
+ 44  68 112	dusk
+ 90 140 192	sky
+240 240 224	paper
