@@ -1,0 +1,76 @@
+# Runs scripts/check.mjs on GitHub's standard Linux runners, one job for each of its parts. A runner has no GPU, so the tests
+# that need one are skipped here: they run in the pre-push hook on a machine that has one.
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: check (${{ matrix.part }})
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [builds, variants, cli, tests]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      VOIDLITH_NO_GPU: "1"
+      CARGO_TERM_COLOR: always
+      # Nothing here is built twice or debugged. Without debug info the test programs build in
+      # about half the time; a panic still names its file and line.
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      TLA2TOOLS_URL: https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar
+      TLA2TOOLS_SHA256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install ALSA and udev headers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libasound2-dev libudev-dev
+
+      - name: Fetch the TLA+ model checker
+        run: |
+          curl -sSfL --retry 3 -o "$RUNNER_TEMP/tla2tools.jar" "$TLA2TOOLS_URL"
+          echo "$TLA2TOOLS_SHA256  $RUNNER_TEMP/tla2tools.jar" | sha256sum --check
+          echo "TLA2TOOLS=$RUNNER_TEMP/tla2tools.jar" >> "$GITHUB_ENV"
+
+      # The web build tests of voidlith-cli need both. wasm-bindgen must match Cargo.lock.
+      - name: Install the wasm target and wasm-bindgen
+        run: |
+          rustup target add wasm32-unknown-unknown
+          version=$(cargo metadata --locked --format-version 1 | jq -r '.packages[] | select(.name == "wasm-bindgen") | .version')
+          name="wasm-bindgen-$version-x86_64-unknown-linux-musl"
+          url="https://github.com/wasm-bindgen/wasm-bindgen/releases/download/$version/$name.tar.gz"
+          cd "$RUNNER_TEMP"
+          curl -sSfL --retry 3 -o wasm-bindgen.tar.gz "$url"
+          sum=$(curl -sSfL --retry 3 "$url.sha256sum" | cut -d' ' -f1)
+          echo "$sum  wasm-bindgen.tar.gz" | sha256sum --check
+          tar xzf wasm-bindgen.tar.gz
+          echo "$RUNNER_TEMP/$name" >> "$GITHUB_PATH"
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: ${{ matrix.part }}
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+
+      - name: Run every check
+        run: node scripts/check.mjs --part ${{ matrix.part }}
+
+      - name: Show disk use
+        if: always()
+        run: df -h / && du -sh target || true

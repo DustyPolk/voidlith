@@ -1,10 +1,14 @@
 #!/usr/bin/env node
 // The checks a change passes before it is pushed. `.githooks/pre-push` runs this; run it by
-// hand any time. GitHub Actions does not run here, so this is the repository's guardrail.
+// hand any time. GitHub Actions (.github/workflows/check.yml) runs it without a GPU on every pull
+// request and on `main`, so the tests that need a GPU only run here.
 //
 //   node scripts/check.mjs            build, lean feature matrix, doc checks, every test
 //                                     (needs a GPU)
 //   node scripts/check.mjs --docs     only the doc checks
+//   node scripts/check.mjs --part cli one part of the checks: builds, variants, cli or tests.
+//                                     GitHub Actions runs the four at once; together they are
+//                                     every check
 //   VOIDLITH_NO_GPU=1 node scripts/check.mjs
 //                                     the same on a machine without a GPU: tests that need
 //                                     one are skipped (scripts/no-gpu-tests.mjs)
@@ -46,6 +50,13 @@ const matrixEnv = {
   CARGO_TARGET_DIR: join(process.env.CARGO_TARGET_DIR || join(root, "target"), "feature-matrix"),
   RUSTFLAGS: `${process.env.RUSTFLAGS ?? ""} -D warnings`.trim(),
 };
+const PARTS = ["builds", "variants", "cli", "tests"];
+const partAt = process.argv.indexOf("--part");
+const part = partAt >= 0 ? process.argv[partAt + 1] : null;
+if (partAt >= 0 && !PARTS.includes(part)) {
+  console.log(`check: --part takes one of ${PARTS.join(", ")}`);
+  process.exit(1);
+}
 const lean = (features) => [
   `${GFX} builds lean with ${features}`,
   "cargo",
@@ -88,6 +99,9 @@ const matrix = [
   [`${CLI} builds clean with default features`, "cargo", ["check", "--quiet", "-p", CLI, "--all-targets"], matrixEnv],
   [`${CLI} builds clean with lua feature`, "cargo", ["check", "--quiet", "-p", CLI, "--all-targets", "--features", "lua"], matrixEnv],
   [`${CLI} passes tests with default features`, "cargo", ["test", "--quiet", "-p", CLI], matrixEnv],
+  // In parts, the CLI's tests with `lua` move here from the test suite: they build a whole game,
+  // which the step above has just built.
+  ...(part ? [[`${CLI} passes tests with lua feature`, "cargo", ["test", "--quiet", "-p", CLI, "--features", "lua"], matrixEnv]] : []),
 ];
 
 const steps = [
@@ -108,11 +122,19 @@ const steps = [
     { ...process.env, root },
   ],
   noGpu
-    ? ["tests that need no GPU", "node", ["scripts/no-gpu-tests.mjs"]]
-    : ["every test", "node", ["scripts/run-tests.mjs", "--features", STATIC_WORKSPACE_FEATURES]],
+    ? ["tests that need no GPU", "node", ["scripts/no-gpu-tests.mjs", ...(part ? ["--exclude", CLI] : [])]]
+    : ["every test", "node", ["scripts/run-tests.mjs", ...(part ? ["--exclude", CLI, "--features", STATIC_WORKSPACE_FEATURES.replace(`,${CLI}/lua`, "")] : ["--features", STATIC_WORKSPACE_FEATURES])]],
 ];
+// The part a step belongs to: the test suite, the CLI's own steps, the engine's tests under other
+// features, and `builds` for the rest, so a new step is always in exactly one part.
+const partOf = ([, , args]) => {
+  if (/^scripts\/(run|no-gpu)-tests\.mjs$/.test(args[0])) return "tests";
+  if (args.includes(CLI)) return "cli";
+  return args[0] === "test" ? "variants" : "builds";
+};
 const docsOnly = process.argv.includes("--docs");
-for (const [what, cmd, args, env] of docsOnly ? steps.filter((s) => s[2][0] === "scripts/doc-refs.mjs") : steps) {
+const chosen = docsOnly ? steps.filter((s) => s[2][0] === "scripts/doc-refs.mjs") : part ? steps.filter((s) => partOf(s) === part) : steps;
+for (const [what, cmd, args, env] of chosen) {
   console.log(`\ncheck: ${what} (${cmd} ${args.join(" ")})`);
   const r = spawnSync(cmd, args, { cwd: root, stdio: "inherit", env: env ?? process.env });
   if (r.status !== 0) {
@@ -120,4 +142,4 @@ for (const [what, cmd, args, env] of docsOnly ? steps.filter((s) => s[2][0] === 
     process.exit(1);
   }
 }
-console.log("\ncheck: all passed");
+console.log(part ? `\ncheck: all of ${part} passed` : "\ncheck: all passed");

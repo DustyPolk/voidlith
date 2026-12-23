@@ -15,7 +15,11 @@ import { spawn } from "node:child_process";
 const NO_GPU = "VOIDLITH_NO_GPU is set: no GPU device is made";
 
 const STATIC_WORKSPACE_FEATURES = "voidlith/gfx-precompiled-spirv,voidlith-sim/shader-prep-embedded,voidlith-cli/lua";
-const args = ["test", "--workspace", "--features", STATIC_WORKSPACE_FEATURES, "--no-fail-fast", ...process.argv.slice(2)];
+const extra = process.argv.slice(2);
+// Cargo refuses a feature of a package that the run leaves out.
+const excluded = extra.filter((_, i) => extra[i - 1] === "--exclude");
+const features = STATIC_WORKSPACE_FEATURES.split(",").filter((f) => !excluded.includes(f.split("/")[0])).join(",");
+const args = ["test", "--workspace", "--features", features, "--no-fail-fast", ...extra];
 const child = spawn("cargo", args, { env: { ...process.env, VOIDLITH_NO_GPU: "1" }, stdio: ["ignore", "pipe", "pipe"] });
 let out = "";
 for (const stream of [child.stdout, child.stderr]) {
