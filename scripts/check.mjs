@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // The checks a change passes before it is pushed. `.githooks/pre-push` runs this; run it by
-// hand any time. GitHub Actions does not run here, so this is the repository's guardrail.
+// hand any time. GitHub Actions (.github/workflows/check.yml) runs it without a GPU on every pull
+// request and on `main`, so the tests that need a GPU only run here.
 //
 //   node scripts/check.mjs            build, lean feature matrix, doc checks, every test
 //                                     (needs a GPU)

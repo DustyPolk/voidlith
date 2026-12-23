@@ -1914,7 +1914,7 @@ The allocation target covers the engine's own code, simulation, scripts, tools a
 
 ### 19.3 Tests
 
-`node scripts/check.mjs` runs everything a change must pass: the workspace build, lean builds of the feature combinations, documentation checks, a model check of the rolling checkpoints, and the tests. The tests run through `scripts/run-tests.mjs`, which runs several test programs at a time. With `VOIDLITH_NO_GPU=1` tests that need a GPU are skipped, each with a line saying so.
+`node scripts/check.mjs` runs everything a change must pass: the workspace build, lean builds of the feature combinations, documentation checks, a model check of the rolling checkpoints, and the tests. The tests run through `scripts/run-tests.mjs`, which runs several test programs at a time. With `VOIDLITH_NO_GPU=1` tests that need a GPU are skipped, each with a line saying so. GitHub Actions runs the script that way on every pull request and on `main`; the tests that need a GPU run only on a machine that has one.
 
 | Test | Method |
 |---|---|
