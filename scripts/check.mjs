@@ -6,6 +6,8 @@
 //   node scripts/check.mjs            build, lean feature matrix, doc checks, every test
 //                                     (needs a GPU)
 //   node scripts/check.mjs --docs     only the doc checks
+//   node scripts/check.mjs --part cli one part of the checks: builds, cli or tests. GitHub Actions
+//                                     runs the three at once; together they are every check
 //   VOIDLITH_NO_GPU=1 node scripts/check.mjs
 //                                     the same on a machine without a GPU: tests that need
 //                                     one are skipped (scripts/no-gpu-tests.mjs)
@@ -112,8 +114,19 @@ const steps = [
     ? ["tests that need no GPU", "node", ["scripts/no-gpu-tests.mjs"]]
     : ["every test", "node", ["scripts/run-tests.mjs", "--features", STATIC_WORKSPACE_FEATURES]],
 ];
+const PARTS = ["builds", "cli", "tests"];
+// The part a step belongs to. A step that is neither a CLI build nor the test suite is in `builds`,
+// so a new step is always in exactly one part.
+const partOf = ([, , args]) => (/^scripts\/(run|no-gpu)-tests\.mjs$/.test(args[0]) ? "tests" : args.includes(CLI) ? "cli" : "builds");
 const docsOnly = process.argv.includes("--docs");
-for (const [what, cmd, args, env] of docsOnly ? steps.filter((s) => s[2][0] === "scripts/doc-refs.mjs") : steps) {
+const partAt = process.argv.indexOf("--part");
+const part = partAt >= 0 ? process.argv[partAt + 1] : null;
+if (partAt >= 0 && !PARTS.includes(part)) {
+  console.log(`check: --part takes one of ${PARTS.join(", ")}`);
+  process.exit(1);
+}
+const chosen = docsOnly ? steps.filter((s) => s[2][0] === "scripts/doc-refs.mjs") : part ? steps.filter((s) => partOf(s) === part) : steps;
+for (const [what, cmd, args, env] of chosen) {
   console.log(`\ncheck: ${what} (${cmd} ${args.join(" ")})`);
   const r = spawnSync(cmd, args, { cwd: root, stdio: "inherit", env: env ?? process.env });
   if (r.status !== 0) {
@@ -121,4 +134,4 @@ for (const [what, cmd, args, env] of docsOnly ? steps.filter((s) => s[2][0] === 
     process.exit(1);
   }
 }
-console.log("\ncheck: all passed");
+console.log(part ? `\ncheck: all of ${part} passed` : "\ncheck: all passed");

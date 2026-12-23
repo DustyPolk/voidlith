@@ -1,4 +1,4 @@
-# Runs scripts/check.mjs on GitHub's standard Linux runner. The runner has no GPU, so the tests
+# Runs scripts/check.mjs on GitHub's standard Linux runners, one job for each of its parts. A runner has no GPU, so the tests
 # that need one are skipped here: they run in the pre-push hook on a machine that has one.
 name: check
 
@@ -17,6 +17,11 @@ concurrency:
 
 jobs:
   check:
+    name: check (${{ matrix.part }})
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [builds, cli, tests]
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
@@ -59,10 +64,11 @@ jobs:
 
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
+          key: ${{ matrix.part }}
           save-if: ${{ github.ref == 'refs/heads/main' }}
 
       - name: Run every check
-        run: node scripts/check.mjs
+        run: node scripts/check.mjs --part ${{ matrix.part }}
 
       - name: Show disk use
         if: always()
