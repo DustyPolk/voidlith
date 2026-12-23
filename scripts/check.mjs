@@ -7,8 +7,10 @@
 //                                     (needs a GPU)
 //   node scripts/check.mjs --docs     only the doc checks
 //   node scripts/check.mjs --part cli one part of the checks: builds, variants, cli or tests.
-//                                     GitHub Actions runs the four at once; together they are
+//                                     GitHub Actions runs them at once; together they are
 //                                     every check
+//   VOIDLITH_NO_GPU=1 node scripts/check.mjs --part tests --shard 1/2
+//                                     half of the test programs (scripts/no-gpu-tests.mjs)
 //   VOIDLITH_NO_GPU=1 node scripts/check.mjs
 //                                     the same on a machine without a GPU: tests that need
 //                                     one are skipped (scripts/no-gpu-tests.mjs)
@@ -55,6 +57,12 @@ const partAt = process.argv.indexOf("--part");
 const part = partAt >= 0 ? process.argv[partAt + 1] : null;
 if (partAt >= 0 && !PARTS.includes(part)) {
   console.log(`check: --part takes one of ${PARTS.join(", ")}`);
+  process.exit(1);
+}
+const shardAt = process.argv.indexOf("--shard");
+const shard = shardAt >= 0 ? process.argv.slice(shardAt, shardAt + 2) : [];
+if (shardAt >= 0 && (part !== "tests" || !noGpu)) {
+  console.log("check: --shard needs --part tests and VOIDLITH_NO_GPU=1");
   process.exit(1);
 }
 const lean = (features) => [
@@ -122,7 +130,7 @@ const steps = [
     { ...process.env, root },
   ],
   noGpu
-    ? ["tests that need no GPU", "node", ["scripts/no-gpu-tests.mjs", ...(part ? ["--exclude", CLI] : [])]]
+    ? ["tests that need no GPU", "node", ["scripts/no-gpu-tests.mjs", ...shard, ...(part ? ["--exclude", CLI] : [])]]
     : ["every test", "node", ["scripts/run-tests.mjs", ...(part ? ["--exclude", CLI, "--features", STATIC_WORKSPACE_FEATURES.replace(`,${CLI}/lua`, "")] : ["--features", STATIC_WORKSPACE_FEATURES])]],
 ];
 // The part a step belongs to: the test suite, the CLI's own steps, the engine's tests under other

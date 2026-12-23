@@ -17,20 +17,28 @@ concurrency:
 
 jobs:
   check:
-    name: check (${{ matrix.part }})
+    name: check (${{ matrix.part }}${{ matrix.shard && format(' {0}', matrix.shard) }})
     strategy:
       fail-fast: false
       matrix:
-        part: [builds, variants, cli, tests]
+        include:
+          - part: builds
+          - part: variants
+          - part: cli
+          - part: tests
+            shard: 1/2
+          - part: tests
+            shard: 2/2
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
       VOIDLITH_NO_GPU: "1"
       CARGO_TERM_COLOR: always
-      # Nothing here is built twice or debugged. Without debug info the test programs build in
-      # about half the time; a panic still names its file and line.
+      # Cheaper builds: nothing here is rebuilt or debugged, and a panic still names its file and
+      # line. Debug info is mostly disk; thin-local LTO is a fifth of the time to build a test.
       CARGO_INCREMENTAL: "0"
       CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_DEV_LTO: "off"
       TLA2TOOLS_URL: https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar
       TLA2TOOLS_SHA256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
     steps:
@@ -66,10 +74,9 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           key: ${{ matrix.part }}
-          save-if: ${{ github.ref == 'refs/heads/main' }}
 
       - name: Run every check
-        run: node scripts/check.mjs --part ${{ matrix.part }}
+        run: node scripts/check.mjs --part ${{ matrix.part }} ${{ matrix.shard && format('--shard {0}', matrix.shard) }}
 
       - name: Show disk use
         if: always()
