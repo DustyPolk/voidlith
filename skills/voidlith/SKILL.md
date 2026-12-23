@@ -58,6 +58,8 @@ opt-level = 3
 lto = "thin"
 ```
 
+The `voidlith` line follows `main`. Add `tag = "v<version>"` to stay on a release; `voidlith new` from a released CLI does. To move a game to another release, change the tag.
+
 Cargo ignores library `[profile.*]` tables in dependencies, so every game workspace sets these profile lines itself for smooth dev frame rates and full release throughput.
 
 ## Shipping a release

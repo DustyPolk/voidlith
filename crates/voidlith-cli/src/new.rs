@@ -18,7 +18,7 @@ USAGE:
     voidlith new <name> [options] [--json]
 
 OPTIONS:
-    --path <voidlith-dir>       Depend on a local voidlith checkout instead of GitHub
+    --path <voidlith-dir>       Depend on a local voidlith checkout instead of this version's GitHub release
     --dir <path>                  Destination directory (default: ./<name>)
     --skills <all|agents|claude|gemini|both|none>
                                   Install embedded portable skills (default: all)
@@ -77,7 +77,12 @@ pub struct NewCommand {
 #[derive(Serialize)]
 #[serde(tag = "kind", rename_all = "snake_case")]
 enum DependencySummary {
-    Git { url: &'static str, features: &'static [&'static str] },
+    Git {
+        url: &'static str,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        tag: Option<String>,
+        features: &'static [&'static str],
+    },
     Path { path: String, features: &'static [&'static str] },
 }
 
@@ -210,6 +215,12 @@ pub fn parse_new_args(args: &[String]) -> Result<Option<NewCommand>, String> {
         skills,
         no_agents_md,
     }))
+}
+
+/// The release tag a new game pins, for a CLI of this version. A pre-release version such as
+/// `0.2.0-dev` is a build of `main` and has no tag, so its games follow `main` (SPEC.md section 3.4).
+fn release_tag(version: &str) -> Option<String> {
+    (!version.contains('-')).then(|| format!("v{version}"))
 }
 
 fn check_destination(dest: &Path) -> Result<(), String> {
@@ -454,9 +465,12 @@ fn execute(cmd: &NewCommand) -> Result<NewOutput, String> {
             (line, summary)
         }
         None => {
-            let line = format!("{{ git = \"{DEFAULT_GIT_URL}\", default-features = false, features = [\"game-2d\"] }}");
+            let tag = release_tag(env!("CARGO_PKG_VERSION"));
+            let pin = tag.as_ref().map(|t| format!(", tag = \"{t}\"")).unwrap_or_default();
+            let line = format!("{{ git = \"{DEFAULT_GIT_URL}\"{pin}, default-features = false, features = [\"game-2d\"] }}");
             let summary = DependencySummary::Git {
                 url: DEFAULT_GIT_URL,
+                tag,
                 features: &["game-2d"],
             };
             (line, summary)
@@ -513,5 +527,16 @@ pub fn run(cmd: &NewCommand, mode: OutputMode) -> i32 {
             output::print_error(mode, "new", &err);
             1
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::release_tag;
+
+    #[test]
+    fn a_release_pins_its_tag_and_a_development_build_follows_main() {
+        assert_eq!(release_tag("0.2.0").as_deref(), Some("v0.2.0"));
+        assert_eq!(release_tag("0.2.0-dev"), None);
     }
 }

@@ -95,6 +95,12 @@ Presets: `platform-headless` has the desktop graphics backends and no window, so
 
 Hot reload is switched at run time by `HotReload::enabled`, on by default in debug builds.
 
+### 3.4 Versions and releases
+
+A release is a git tag `v<version>` on a commit whose workspace version is exactly that version. Between releases `main` carries the next version with `-dev`, such as `0.2.0-dev`.
+
+`voidlith new` depends on the tag of its own version, so a new game stays on that release until its author changes the tag. A `-dev` build of the CLI has no tag and writes a dependency that follows `main`, which matches the code it was built from. `--path` uses a local checkout instead.
+
 ## 4. Repository layout
 
 ```text

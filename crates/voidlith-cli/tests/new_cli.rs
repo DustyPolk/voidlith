@@ -39,6 +39,10 @@ fn default_git_dep_scaffolds_complete_project_with_profiles_and_skills() {
     assert_eq!(v["name"], "my-game");
     assert_eq!(v["dependency"]["kind"], "git");
     assert_eq!(v["dependency"]["url"], "https://github.com/DustyPolk/voidlith");
+    // A release pins its own tag; a development version (`-dev`) follows `main`.
+    let version = env!("CARGO_PKG_VERSION");
+    let tag = (!version.contains('-')).then(|| format!("v{version}"));
+    assert_eq!(v["dependency"].get("tag").and_then(Value::as_str), tag.as_deref());
     assert_eq!(v["skills_mode"], "all");
     assert_eq!(v["agents_md"], "written");
     assert_eq!(v["claude_md"], "written");
@@ -49,8 +53,9 @@ fn default_git_dep_scaffolds_complete_project_with_profiles_and_skills() {
     let cargo_toml = std::fs::read_to_string(project.join("Cargo.toml")).unwrap();
     assert!(cargo_toml.contains("name = \"my-game\""), "Cargo.toml:\n{cargo_toml}");
     assert!(cargo_toml.contains("edition = \"2024\""), "Cargo.toml:\n{cargo_toml}");
+    let pin = tag.map(|t| format!(", tag = \"{t}\"")).unwrap_or_default();
     assert!(
-        cargo_toml.contains("voidlith = { git = \"https://github.com/DustyPolk/voidlith\", default-features = false, features = [\"game-2d\"] }"),
+        cargo_toml.contains(&format!("voidlith = {{ git = \"https://github.com/DustyPolk/voidlith\"{pin}, default-features = false, features = [\"game-2d\"] }}")),
         "Cargo.toml:\n{cargo_toml}"
     );
     assert!(cargo_toml.contains("[profile.dev]\nopt-level = 1"), "Cargo.toml:\n{cargo_toml}");

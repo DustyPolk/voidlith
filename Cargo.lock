@@ -2404,7 +2404,7 @@ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 
 [[package]]
 name = "voidlith"
-version = "0.1.0"
+version = "0.2.0-dev"
 dependencies = [
  "bytemuck",
  "flate2",
@@ -2423,7 +2423,7 @@ dependencies = [
 
 [[package]]
 name = "voidlith-cli"
-version = "0.1.0"
+version = "0.2.0-dev"
 dependencies = [
  "flate2",
  "glam",
@@ -2438,14 +2438,14 @@ dependencies = [
 
 [[package]]
 name = "voidlith-dylib"
-version = "0.1.0"
+version = "0.2.0-dev"
 dependencies = [
  "voidlith-internal",
 ]
 
 [[package]]
 name = "voidlith-gfx"
-version = "0.1.0"
+version = "0.2.0-dev"
 dependencies = [
  "bytemuck",
  "glam",
@@ -2459,7 +2459,7 @@ dependencies = [
 
 [[package]]
 name = "voidlith-internal"
-version = "0.1.0"
+version = "0.2.0-dev"
 dependencies = [
  "bytemuck",
  "cpal",
@@ -2490,7 +2490,7 @@ dependencies = [
 
 [[package]]
 name = "voidlith-sim"
-version = "0.1.0"
+version = "0.2.0-dev"
 dependencies = [
  "asefile",
  "bytemuck",
@@ -2506,7 +2506,7 @@ dependencies = [
 
 [[package]]
 name = "voidlith-sound"
-version = "0.1.0"
+version = "0.2.0-dev"
 dependencies = [
  "lewton",
 ]

@@ -14,7 +14,7 @@ voidlith is a Rust library for making 2D pixel-art games. The game draws into a 
 
 There is no editor. A game is a Rust program that implements the `Game` trait and calls `run`. It runs on Linux, and has backends for Windows, macOS and the web (WebGPU).
 
-**Status:** version 0.1. The API will change, and it is not on crates.io yet.
+**Status:** early. The API will change between 0.x versions, and it is not on crates.io yet. [Releases](https://github.com/DustyPolk/voidlith/releases) are git tags; `main` is the next version in development.
 
 ## Running Examples
 
@@ -55,6 +55,8 @@ voidlith new my-game
 # Or depend on a local voidlith checkout instead of GitHub:
 voidlith new my-game --path /path/to/voidlith
 ```
+
+From 0.2.0 on, a CLI installed from a release (`cargo install` with `--tag v<version>`) pins the game to that release's tag. One installed from `main`, as above, makes games that follow `main`.
 
 Out of the box, `voidlith new` sets up:
 - **`Cargo.toml`** using the lean Rust-first `game-2d` feature preset (`default-features = false, features = ["game-2d"]`, excluding C++ Luau) plus fast build profiles (`[profile.dev]`, `[profile.dev-fast]`, `[profile.release] lto = "thin"`). Pair `--profile dev-fast` with `--features voidlith/dynamic-linking` for sub-second incremental rebuilds.
