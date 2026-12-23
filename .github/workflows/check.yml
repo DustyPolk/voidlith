@@ -17,11 +17,18 @@ concurrency:
 
 jobs:
   check:
-    name: check (${{ matrix.part }})
+    name: check (${{ matrix.part }}${{ matrix.shard && format(' {0}', matrix.shard) }})
     strategy:
       fail-fast: false
       matrix:
-        part: [builds, variants, cli, tests]
+        include:
+          - part: builds
+          - part: variants
+          - part: cli
+          - part: tests
+            shard: 1/2
+          - part: tests
+            shard: 2/2
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
@@ -69,7 +76,7 @@ jobs:
           key: ${{ matrix.part }}
 
       - name: Run every check
-        run: node scripts/check.mjs --part ${{ matrix.part }}
+        run: node scripts/check.mjs --part ${{ matrix.part }} ${{ matrix.shard && format('--shard {0}', matrix.shard) }}
 
       - name: Show disk use
         if: always()
